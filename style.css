@@ -1,0 +1,356 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #f04f78;
+    --deep-pink: #d62f62;
+    --cream: #df5c11;
+    --ink: #402431;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow-x: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
+        linear-gradient(135deg, #fbd9df 0%, #faeef0 48%, #efbcc9 100%);
+}
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.72), transparent 22%),
+        radial-gradient(circle at 15% 85%, rgba(240, 79, 120, 0.12), transparent 28%);
+    pointer-events: none;
+}
+
+.container,
+.love-page {
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    width: min(92vw, 430px);
+    padding: 44px 36px 38px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 32px;
+    background: rgba(255, 250, 247, 0.82);
+    box-shadow: 0 24px 70px rgba(139, 64, 87, 0.16);
+    backdrop-filter: blur(14px);
+}
+
+.eyebrow {
+    color: var(--deep-pink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.main-heart {
+    margin: 17px auto 12px;
+    color: var(--pink);
+    font-size: 48px;
+    line-height: 1;
+    filter: drop-shadow(0 8px 12px rgba(240, 79, 120, 0.25));
+    animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.container h1,
+.love-page h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+}
+
+.container h1 {
+    margin-bottom: 12px;
+    font-size: clamp(30px, 8vw, 42px);
+}
+
+.container p {
+    margin: 0 auto 24px;
+    color: #81626d;
+    line-height: 1.7;
+}
+
+input {
+    width: 100%;
+    height: 54px;
+    margin-bottom: 14px;
+    padding: 0 20px;
+    border: 1px solid #efcfd7;
+    border-radius: 16px;
+    outline: none;
+    background: white;
+    color: var(--ink);
+    font: 16px "Trebuchet MS", sans-serif;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(240, 79, 120, 0.11);
+}
+
+.primary-button {
+    min-height: 54px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--pink);
+    color: rgb(17, 1, 1);
+    font: 800 15px "Trebuchet MS", sans-serif;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(240, 79, 120, 0.24);
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.container .primary-button {
+    width: 100%;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    background: var(--deep-pink);
+    box-shadow: 0 16px 28px rgba(218, 166, 179, 0.29);
+}
+
+.secondary-button {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 10px;
+    padding: 0 24px;
+    border: 1px solid #ff002b;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--deep-pink);
+    font: 690 10px "Trebuchet MS", sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.secondary-button:hover {
+    transform: translateY(-2px);
+    background: rgba(240, 79, 120, 0.08);
+}
+
+.love-page {
+    display: none;
+    width: min(920px, 94vw);
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 34px;
+    background: rgba(255, 250, 247, 0.82);
+    box-shadow: 0 28px 80px rgba(139, 64, 87, 0.2);
+    backdrop-filter: blur(14px);
+}
+
+.love-page.visible {
+    display: block;
+    animation: appear 0.7s ease both;
+}
+
+.final-page.visible {
+    position: relative;
+    width: min(600px, 94vw);
+    min-height: 420px;
+    margin: 0 auto;
+    overflow: hidden;
+    isolation: isolate;
+    background: transparent;
+}
+
+.final-page.visible::before {
+    position: absolute;
+    z-index: 0;
+    inset: -6px;
+    background:
+        linear-gradient(rgba(40, 14, 28, 0.48), rgba(40, 14, 28, 0.48)),
+        url("Lovei.jpg") center / cover no-repeat;
+    content: "";
+    filter: blur(2px);
+}
+
+.final-page.hero-background::before {
+    background:
+        linear-gradient(rgba(40, 14, 28, 0.48), rgba(40, 14, 28, 0.48)),
+        url("Snapchat.jpg") center / cover no-repeat;
+}
+
+.final-card {
+    position: relative;
+    z-index: 1;
+    padding: 48px 36px;
+    text-align: center;
+}
+
+.final-card .eyebrow,
+.love-line {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.final-card .heart {
+    margin: 20px 0;
+}
+
+.love-line {
+    margin: 18px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 4vw, 24px);
+    line-height: 1.6;
+}
+
+.final-card .secondary-button {
+    border-color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.18);
+    color: white;
+}
+
+.love-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 580px;
+}
+
+.message-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 38px 42px;
+    text-align: center;
+}
+
+.message-card h1 {
+    margin-top: 8px;
+    font-size: clamp(28px, 4vw, 43px);
+}
+
+.heart {
+    height: 48px;
+    margin: 12px 0 2px;
+    color: var(--pink);
+    font-size: 42px;
+    line-height: 1;
+    animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.message-card h2 {
+    margin: 8px 0 14px;
+    color: var(--deep-pink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+}
+
+.shayari {
+    color: #735462;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.apology {
+    margin: 16px 0 20px;
+    color: #81626d;
+    line-height: 1.7;
+}
+
+.photo-card {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 15px;
+    background: #e43d64;
+}
+
+.hero-photo,
+.gallery img {
+    height: 150px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.hero-photo {
+    height: 400px;
+    border-radius: 18px;
+    object-position: center 25%;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-top: 10px;
+
+}
+
+.falling-heart {
+    position: fixed;
+    top: -40px;
+    z-index: 1;
+    color: var(--red, #b10630);
+    font-size: 90px;
+    pointer-events: none;
+    animation: fall var(--duration, 5s) linear forwards;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@media (max-width: 760px) {
+    body {
+        align-items: start;
+        padding: 18px;
+    }
+
+    .love-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .love-page {
+        margin: 0 auto;
+    }
+
+    .message-card {
+        padding: 34px 18px;
+    }
+
+    .hero-photo {
+        height: 300px;
+    }
+
+    .gallery img {
+        height: 118px;
+    }
+}
